@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docuparse-yolo"
+version = "0.1.0"
+description = "YOLO11 document layout detection on DocLayNet v1.2"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ultralytics>=8.3.0",
+    "torch>=2.0.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "pillow>=10.0.0",
+    "pyarrow>=14.0.0",
+    "huggingface_hub>=0.20.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+docuparse-prepare = "docuparse.cli.prepare:main"
+docuparse-train = "docuparse.cli.train:main"
+docuparse-eval = "docuparse.cli.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

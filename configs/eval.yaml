@@ -1,0 +1,23 @@
+# Default evaluation configuration matching 02_evaluate_doclaynet_kaggle.ipynb
+
+test_mode: subset # "subset" (3 shards, ~2,500 pages) or "full" (all 6 shards)
+imgsz: 1024
+batch: null # null -> 16 on GPU, 8 on CPU
+half: null # null -> true on GPU, false on CPU
+
+include_public_baseline: true
+baseline_repo_id: hantian/yolo-doclaynet
+baseline_filename: yolov11s-doclaynet.pt
+baseline_display_name: "yolov11s-doclaynet (baseline)"
+
+# Optional explicit mapping {display_name: path_to_pt}; empty triggers auto-discovery
+models: {}
+
+# Failure & qualitative analysis settings
+run_category_breakdown: true
+run_failure_analysis: true
+max_probe_images: 200
+num_hard_pages: 3
+conf_threshold: 0.25
+iou_threshold: 0.5
+archive_outputs: false

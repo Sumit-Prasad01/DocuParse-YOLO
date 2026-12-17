@@ -1,0 +1,39 @@
+# Default training configuration matching 01_train_doclaynet_kaggle_2xt4.ipynb
+
+custom_model_name: doclayout_y11s_v1
+base_model: yolo11s.pt # "yolo11s.pt" (COCO init) or "yolo11s.yaml" (random init)
+data_mode: half # "subset" (1/8 slice), "half" (36 train shards), or "full" (72 shards)
+resume_checkpoint: null
+
+epochs: 25
+imgsz: 1024
+batch: null # null -> 16 on >=2 GPUs, 8 otherwise
+workers: 2
+lr0: 0.01
+patience: 50
+save_period: 5
+
+run_test_eval: true
+export_onnx: false
+archive_outputs: false
+
+# Document-aware augmentations (preserve reading direction & orientation)
+augmentations:
+  fliplr: 0.0
+  flipud: 0.0
+  mosaic: 1.0
+  close_mosaic: 3
+  hsv_h: 0.0
+  hsv_s: 0.2
+  hsv_v: 0.3
+  degrees: 0.0
+  scale: 0.25
+  translate: 0.05
+
+# Optimization & runtime flags
+cos_lr: true
+amp: true
+cache: false
+plots: true
+val: true
+seed: 0

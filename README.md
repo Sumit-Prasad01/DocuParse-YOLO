@@ -30,11 +30,64 @@ DocuParse-YOLO/
 │       ├── train.py               # `docuparse-train`
 │       └── evaluate.py            # `docuparse-eval`
 ├── tests/                         # Unit tests
+├── scripts/                       # ONNX INT8 export & Hugging Face Hub upload scripts
 ├── notebooks/                     # Original Kaggle notebooks
-├── trained_notebooks/             # Executed Kaggle notebooks
 ├── evals/                         # Git-tracked training & evaluation results
 ├── artifacts/                     # Raw local training & evaluation outputs (gitignored)
 └── logs/                          # Run logs
+```
+
+## Pretrained Models on Hugging Face
+
+Pretrained weights (`doclayout_y11s_v1.pt` and `doclayout_y11s_v1_int8.onnx`) and evaluation artifacts are hosted on Hugging Face Hub:
+**[ZyroGod/docuparse-yolo11s-doclaynet](https://huggingface.co/ZyroGod/docuparse-yolo11s-doclaynet)**
+
+### Download & Load PyTorch Model (`.pt`)
+
+```python
+from huggingface_hub import hf_hub_download
+from ultralytics import YOLO
+
+weights_path = hf_hub_download(
+    repo_id="ZyroGod/docuparse-yolo11s-doclaynet",
+    filename="doclayout_y11s_v1.pt",
+)
+model = YOLO(weights_path)
+
+results = model.predict("page.jpg", imgsz=1024, conf=0.25)
+results[0].show()
+```
+
+### Download & Load INT8 ONNX Model (`.onnx`)
+
+Using Ultralytics (handles preprocessing and box decoding automatically):
+
+```python
+from huggingface_hub import hf_hub_download
+from ultralytics import YOLO
+
+onnx_path = hf_hub_download(
+    repo_id="ZyroGod/docuparse-yolo11s-doclaynet",
+    filename="doclayout_y11s_v1_int8.onnx",
+)
+model = YOLO(onnx_path, task="detect")
+
+results = model.predict("page.jpg", imgsz=1024, conf=0.25)
+results[0].show()
+```
+
+Or load directly with ONNX Runtime:
+
+```python
+import onnxruntime as ort
+from huggingface_hub import hf_hub_download
+
+onnx_path = hf_hub_download(
+    repo_id="ZyroGod/docuparse-yolo11s-doclaynet",
+    filename="doclayout_y11s_v1_int8.onnx",
+)
+session = ort.InferenceSession(onnx_path, providers=["CPUExecutionProvider"])
+input_name = session.get_inputs()[0].name  # shape: (1, 3, 1024, 1024) float32 in [0, 1]
 ```
 
 ## Installation

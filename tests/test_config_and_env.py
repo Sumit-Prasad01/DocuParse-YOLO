@@ -59,6 +59,12 @@ class TestConfigAndEnv(unittest.TestCase):
         self.assertEqual(ecfg.test_mode, "subset")
         self.assertTrue(ecfg.include_public_baseline)
 
+        root = Path(__file__).resolve().parents[1]
+        loaded_train = TrainConfig.from_yaml(root / "configs" / "train.yaml")
+        self.assertEqual(loaded_train.data_mode, "half")
+        loaded_eval = EvalConfig.from_yaml(root / "configs" / "eval.yaml")
+        self.assertEqual(loaded_eval.test_mode, "subset")
+
     def test_cli_parsers_and_overrides(self) -> None:
         p_args = cli_prepare.build_parser().parse_args(["--mode", "subset", "--test-only"])
         self.assertEqual(p_args.mode, "subset")

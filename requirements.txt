@@ -7,3 +7,6 @@ pillow>=10.0.0
 pyarrow>=14.0.0
 huggingface_hub>=0.20.0
 pyyaml>=6.0
+onnx>=1.15.0
+onnxruntime>=1.17.0
+onnxslim>=0.1.0

@@ -1,0 +1,60 @@
+{
+  "doclayout_y11s_v1": {
+    "weights": "/kaggle/input/datasets/sumitprasad04/doclayout-y11s-v1-pt/doclayout_y11s_v1.pt",
+    "mAP50-95": 0.7315,
+    "mAP50": 0.8847,
+    "mAP75": 0.8033,
+    "precision": 0.8784,
+    "recall": 0.815,
+    "speed_ms_per_img": {
+      "preprocess": 2.17,
+      "inference": 11.71,
+      "loss": 0.0,
+      "postprocess": 0.76
+    },
+    "fps": 68.3,
+    "wall_time_s": 60.9,
+    "per_class_mAP50-95": {
+      "Caption": 0.7447,
+      "Footnote": 0.5792,
+      "Formula": 0.6766,
+      "List-item": 0.7989,
+      "Page-footer": 0.6635,
+      "Page-header": 0.7534,
+      "Picture": 0.7378,
+      "Section-header": 0.6978,
+      "Table": 0.7935,
+      "Text": 0.8442,
+      "Title": 0.7574
+    }
+  },
+  "yolov11s-doclaynet (baseline)": {
+    "weights": "/root/.cache/huggingface/hub/models--hantian--yolo-doclaynet/snapshots/49b97586dbd3bdae169e8f5e165710d0facf5f1e/yolov11s-doclaynet.pt",
+    "mAP50-95": 0.7367,
+    "mAP50": 0.9019,
+    "mAP75": 0.7856,
+    "precision": 0.88,
+    "recall": 0.84,
+    "speed_ms_per_img": {
+      "preprocess": 2.17,
+      "inference": 12.03,
+      "loss": 0.0,
+      "postprocess": 0.71
+    },
+    "fps": 67.1,
+    "wall_time_s": 45.5,
+    "per_class_mAP50-95": {
+      "Caption": 0.7821,
+      "Footnote": 0.6077,
+      "Formula": 0.7097,
+      "List-item": 0.8078,
+      "Page-footer": 0.5588,
+      "Page-header": 0.6928,
+      "Picture": 0.7836,
+      "Section-header": 0.7018,
+      "Table": 0.8159,
+      "Text": 0.8459,
+      "Title": 0.7972
+    }
+  }
+}

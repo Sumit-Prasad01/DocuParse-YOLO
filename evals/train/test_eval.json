@@ -1,0 +1,21 @@
+{
+  "model_name": "doclayout_y11s_v1",
+  "weights": "/kaggle/working/runs/doclayout_y11s_v1/weights/best.pt",
+  "mAP50-95": 0.7289,
+  "mAP50": 0.8866,
+  "precision": 0.8633,
+  "recall": 0.8235,
+  "per_class_mAP50-95": {
+    "Caption": 0.7099,
+    "Footnote": 0.6448,
+    "Formula": 0.6553,
+    "List-item": 0.7921,
+    "Page-footer": 0.6183,
+    "Page-header": 0.7279,
+    "Picture": 0.735,
+    "Section-header": 0.7067,
+    "Table": 0.8393,
+    "Text": 0.8441,
+    "Title": 0.7439
+  }
+}

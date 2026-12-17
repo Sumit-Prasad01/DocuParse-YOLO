@@ -9,6 +9,9 @@ DocuParse-YOLO/
 ├── configs/
 │   ├── train.yaml                 # Training & dataset hyperparameters
 │   └── eval.yaml                  # Evaluation & failure-analysis config
+├── docs/
+│   ├── ARCHITECTURE.md            # System architecture & pipeline diagrams
+│   └── EVALUATION_REPORT.md       # Detailed training & evaluation report
 ├── src/docuparse/
 │   ├── config.py                  # Constants (CLASSES, COLORS) & YAML dataclasses
 │   ├── env.py                     # Kaggle/local path resolution, GPU/DDP detection
@@ -72,7 +75,10 @@ Or auto-discover `.pt` checkpoints under a directory:
 docuparse-eval --config configs/eval.yaml --search-dir artifacts/train
 ```
 
-## Evaluation Highlights ([evals/eval/eval.md](evals/eval/eval.md))
+## Documentation & Evaluation Highlights ([evals/eval/eval.md](evals/eval/eval.md))
+
+- **[System Architecture](docs/ARCHITECTURE.md)** — End-to-end pipeline, module layout, streaming Parquet conversion, DDP training, and evaluation architecture.
+- **[Detailed Evaluation Report](docs/EVALUATION_REPORT.md)** — Epoch convergence, per-class metrics, category breakdown, and baseline comparisons.
 
 Evaluated on the DocLayNet v1.2 test subset (`imgsz=1024`):
 

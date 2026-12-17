@@ -1,0 +1,13 @@
+Model,Category,Pages,mAP50-95,mAP50
+doclayout_y11s_v1,financial_reports,834,0.5006,0.6604
+doclayout_y11s_v1,government_tenders,3,0.5331,0.8558
+doclayout_y11s_v1,laws_and_regulations,146,0.7346,0.8254
+doclayout_y11s_v1,manuals,552,0.587,0.7417
+doclayout_y11s_v1,patents,187,0.7456,0.833
+doclayout_y11s_v1,scientific_articles,778,0.8434,0.9576
+yolov11s-doclaynet (baseline),financial_reports,834,0.5179,0.6943
+yolov11s-doclaynet (baseline),government_tenders,3,0.6713,0.8842
+yolov11s-doclaynet (baseline),laws_and_regulations,146,0.7573,0.8566
+yolov11s-doclaynet (baseline),manuals,552,0.6261,0.8136
+yolov11s-doclaynet (baseline),patents,187,0.7824,0.8876
+yolov11s-doclaynet (baseline),scientific_articles,778,0.8326,0.9637

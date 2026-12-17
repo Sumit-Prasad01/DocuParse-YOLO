@@ -1,0 +1,26 @@
+{
+  "train": {
+    "financial_reports": 11249,
+    "scientific_articles": 6446,
+    "government_tenders": 2094,
+    "laws_and_regulations": 5229,
+    "manuals": 6781,
+    "patents": 2889
+  },
+  "val": {
+    "financial_reports": 873,
+    "scientific_articles": 472,
+    "government_tenders": 168,
+    "laws_and_regulations": 559,
+    "manuals": 927,
+    "patents": 249
+  },
+  "test": {
+    "financial_reports": 1755,
+    "scientific_articles": 943,
+    "government_tenders": 273,
+    "laws_and_regulations": 784,
+    "manuals": 802,
+    "patents": 442
+  }
+}
